@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Anjali Sharma Glow-Up Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-gradient-dark: linear-gradient(135deg, #0B192C, #1E3E62);
+            --bg-gradient-light: linear-gradient(135deg, #F4F6F9, #E1E6EB);
+            --royal-blue: #001F3F;
+            --accent-blue: #0074D9;
+            --gold: #FFD700;
+            --gold-dark: #B8860B;
+            --gold-gradient: linear-gradient(135deg, #FFE066, #F5B041);
+            --emerald: #2ECC71;
+            --emerald-dark: #27AE60;
+            --white: #FFFFFF;
+            --glass-card: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --text-main: #FFFFFF;
+            --text-muted: #B3C5D7;
+            --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .light-mode {
+            --bg-gradient-dark: linear-gradient(135deg, #EBF0F5, #FFFFFF);
+            --glass-card: rgba(0, 31, 63, 0.06);
+            --glass-border: rgba(0, 31, 63, 0.12);
+            --text-main: #001F3F;
+            --text-muted: #5A738E;
+            --shadow: 0 8px 24px 0 rgba(0, 31, 63, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--bg-gradient-dark);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            padding-bottom: 40px;
+            overflow-x: hidden;
+            transition: background 0.3s ease;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        .glass-card {
+            background: var(--glass-card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 18px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .light-mode .section-title {
+            color: #9A7B1C;
+        }
+
+        .btn-gold {
+            background: var(--gold-gradient);
+            border: none;
+            color: #001F3F;
+            padding: 12px 20px;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(245, 176, 65, 0.4);
+            font-size: 0.95rem;
+            transition: transform 0.1s ease;
+        }
+        .btn-gold:active { transform: scale(0.97); }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 5px;
+        }
+        .logo-area h1 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            background: linear-gradient(120deg, #FFFFFF, var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .light-mode .logo-area h1 {
+            background: linear-gradient(120deg, #001F3F, #B8860B);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .theme-toggle-btn {
+            background: var(--glass-card);
+            border: 1px solid var(--glass-border);
+            color: var(--gold);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .slider-container {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid var(--gold);
+            border-radius: 16px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+        .slider-wrapper {
+            display: flex;
+            width: 200%;
+            height: 100%;
+            transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .slide {
+            width: 50%;
+            height: 100%;
+            position: relative;
+            background: #112233;
+        }
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .slide-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,31,63,0.9));
+            padding: 15px;
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .profile-card {
+            text-align: center;
+            position: relative;
+        }
+        .profile-img-container {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            border: 3px solid var(--gold);
+            margin: 0 auto 12px;
+            overflow: hidden;
+            box-shadow: 0 0 15px var(--gold);
+            background: #333;
+        }
+        .profile-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .profile-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+        .profile-subtitle {
+            font-size: 0.85rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        .stats-grid-mini {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .mini-stat-box {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 10px;
+        }
+        .mini-stat-label { font-size: 0.75rem; color: var(--text-muted); }
+        .mini-stat-value { font-size: 1.1rem; font-weight: 700; color: #FFF; }
+        .light-mode .mini-stat-value { color: var(--royal-blue); }
+
+        .rings-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .ring-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.75rem;
+        }
+        .svg-ring {
+            width: 70px;
+            height: 70px;
+            transform: rotate(-90deg);
+        }
+        .svg-ring circle {
+            fill: none;
+            stroke-width: 6;
+        }
+        .svg-ring .bg-circle {
+            stroke: rgba(255,255,255,0.1);
+        }
+        .light-mode .svg-ring .bg-circle { stroke: rgba(0,31,63,0.1); }
+        .svg-ring .progress-circle {
+            stroke-linecap: round;
+            transition: stroke-dashoffset 0.5s ease;
+        }
+        .ring-score {
+            position: absolute;
+            transform: translateY(22px);
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .water-main-display {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .water-large-text { font-size: 1.8rem; font-weight: 700; color: #5dade2; }
+        .water-btn-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .btn-water-action {
+            padding: 12px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-add { background: #2980b9; color: white; }
+        .btn-sub { background: rgba(255,255,255,0.1); color: var(--text-main); }
+        
+        .schedule-list {
+            margin-top: 15px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+        }
+        .schedule-item {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            padding: 6px;
+            text-align: center;
+            font-size: 0.7rem;
+        }
+        .schedule-time { font-weight: 600; color: var(--gold); }
+        .light-mode .schedule-time { color: #9A7B1C; }
+
+        .routine-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 12px;
+            margin-bottom: 8px;
+            border-left: 4px solid var(--gold);
+        }
+        .routine-item.night-item { border-left-color: var(--accent-blue); }
+        .routine-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .routine-label { font-size: 0.9rem; font-weight: 500; }
+        .custom-checkbox {
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--glass-border);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .checked-box {
+            background: var(--emerald);
+            border-color: var(--emerald);
+            color: white;
+        }
+        .progress-bar-container {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            height: 8px;
+            width: 100%;
+            margin-top: 12px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            background: var(--emerald);
+            height: 100%;
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .workout-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255,255,255,0.03);
+            padding: 10px 14px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+        }
+        .workout-name { font-size: 0.9rem; font-weight: 600; }
+        .workout-actions { display: flex; gap: 8px; }
+        .btn-work-status {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+        .btn-done-status { background: rgba(46, 204, 113, 0.2); color: #2ECC71; }
+        .btn-done-status.active { background: #2ECC71; color: white; }
+        .btn-skip-status { background: rgba(231, 76, 60, 0.2); color: #E74C3C; }
+        .btn-skip-status.active { background: #E74C3C; color: white; }
+
+        .sleep-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 12px;
+        }
+        .input-group label {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            background: rgba(0,0,0,0.2);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+        }
+        .light-mode .input-group input { background: #FFF; color: #000; }
+
+        .diet-flex {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .diet-box {
+            background: rgba(255,255,255,0.02);
+            padding: 10px;
+            border-radius: 12px;
+            border: 1px dashed var(--glass-border);
+        }
+        .diet-box h4 { font-size: 0.85rem; margin-bottom: 8px; display: flex; align-items: center; gap: 4px;}
+        .diet-item-list { font-size: 0.8rem; line-height: 1.6; list-style: none; }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+        .photo-box {
+            background: rgba(0,0,0,0.2);
+            border: 1px solid var(--glass-border);
+            aspect-ratio: 1/1;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .photo-box img { width: 100%; height: 100%; object-fit: cover; }
+        .photo-label {
+            position: absolute;
+            bottom: 0;
+            left:0; right:0;
+            background: rgba(0,0,0,0.6);
+            font-size: 0.65rem;
+            text-align: center;
+            padding: 2px;
+            color: #FFF;
+        }
+        .upload-trigger { cursor: pointer; color: var(--gold); display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 0.7rem; }
+
+        .product-scroller {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            scroll-snap-type: x mandatory;
+        }
+        .product-scroller::-webkit-scrollbar { height: 4px; }
+        .product-scroller::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+        .product-card {
+            flex: 0 0 240px;
+            scroll-snap-align: start;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 12px;
+            text-align: center;
+        }
+        .product-img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            background: #222;
+        }
+        .p-title { font-size: 0.85rem; font-weight: 700; line-height: 1.3; margin-bottom: 6px; height: 36px; overflow: hidden; }
+        .p-benefit { font-size: 0.75rem; color: var(--emerald); margin-bottom: 8px; font-weight: 600; }
+        .btn-buy {
+            background: #FFF; color: #001F3F; border: none; padding: 6px 12px; font-size: 0.75rem; font-weight: 700; border-radius: 6px; display: inline-flex; align-items: center; gap: 4px; text-decoration: none;
+        }
+
+        .notes-area textarea {
+            width: 100%;
+            height: 70px;
+            background: rgba(0,0,0,0.2);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            padding: 10px;
+            color: #FFF;
+            font-size: 0.85rem;
+            resize: none;
+        }
+        .light-mode .notes-area textarea { background: #FFF; color: #000; }
+
+        .badge-flex {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+        .badge-item {
+            flex: 0 0 75px;
+            text-align: center;
+            opacity: 0.3;
+            transition: opacity 0.3s;
+        }
+        .badge-item.unlocked { opacity: 1; filter: drop-shadow(0 0 5px var(--gold)); }
+        .badge-icon { font-size: 1.8rem; color: var(--gold); margin-bottom: 4px; }
+        .badge-title { font-size: 0.65rem; font-weight: 600; }
+
+        .chart-mock {
+            height: 60px;
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            margin-top: 15px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .chart-bar {
+            flex: 1;
+            background: var(--gold);
+            border-radius: 4px 4px 0 0;
+            min-height: 5px;
+            transition: height 0.5s ease;
+        }
+        .chart-bar.water-bar { background: #3498db; }
+
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+        .btn-setting {
+            padding: 8px; font-size: 0.7rem; border-radius: 8px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.05); color: var(--text-main); font-weight: 600; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <header>
+            <div class="logo-area">
+                <h1>GLOW-UP DASHBOARD</h1>
+            </div>
+            <button class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle Theme">
+                <i class="fa-solid fa-moon" id="theme-icon"></i>
+            </button>
+        </header>
+
+        <div class="slider-container">
+            <div class="slider-wrapper" id="sliderWrapper">
+                <div class="slide">
+                    <img src="pic1.png" alt="Glow Journey Base 1" onerror="this.src='https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=480&auto=format&fit=crop'">
+                    <div class="slide-overlay">✨ Consistency Rules Everything! ✨</div>
+                </div>
+                <div class="slide">
+                    <img src="pic2.png" alt="Glow Journey Base 2" onerror="this.src='https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=480&auto=format&fit=crop'">
+                    <div class="slide-overlay">👑 Premium Skincare & Fitness Tracker</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card profile-card">
+            <div class="profile-img-container">
+                <img src="profile.png" alt="Anjali Sharma" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=200&auto=format&fit=crop'">
+            </div>
+            <h2 class="profile-name">👑 Anjali Sharma</h2>
+            <p class="profile-subtitle">180 Days Glow-Up Journey</p>
+            
+            <div class="stats-grid-mini">
+                <div class="mini-stat-box">
+                    <div class="mini-stat-label">Current Day</div>
+                    <div class="mini-stat-value" id="lblCurrentDay">Day 1</div>
+                </div>
+                <div class="mini-stat-box">
+                    <div class="mini-stat-label">Current Streak</div>
+                    <div class="mini-stat-value" id="lblStreak">1 Day 🔥</div>
+                </div>
+            </div>
+
+            <div class="rings-container">
+                <div class="ring-box">
+                    <svg class="svg-ring">
+                        <circle class="bg-circle" cx="35" cy="35" r="28"/>
+                        <circle class="progress-circle" id="ringGlow" stroke="var(--gold)" stroke-dasharray="175" stroke-dashoffset="175" cx="35" cy="35" r="28"/>
+                    </svg>
+                    <div class="ring-score" id="txtGlow">0%</div>
+                    <span>Glow Score</span>
+                </div>
+                <div class="ring-box">
+                    <svg class="svg-ring">
+                        <circle class="bg-circle" cx="35" cy="35" r="28"/>
+                        <circle class="progress-circle" id="ringSkin" stroke="var(--emerald)" stroke-dasharray="175" stroke-dashoffset="175" cx="35" cy="35" r="28"/>
+                    </svg>
+                    <div class="ring-score" id="txtSkin">0%</div>
+                    <span>Skin Score</span>
+                </div>
+                <div class="ring-box">
+                    <svg class="svg-ring">
+                        <circle class="bg-circle" cx="35" cy="35" r="28"/>
+                        <circle class="progress-circle" id="ringConfidence" stroke="var(--accent-blue)" stroke-dasharray="175" stroke-dashoffset="175" cx="35" cy="35" r="28"/>
+                    </svg>
+                    <div class="ring-score" id="txtConfidence">85%</div>
+                    <span>Confidence</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card">
+            <div class="section-title"><i class="fa-solid fa-glass-water"></i> Water Tracker</div>
+            <div class="water-main-display">
+                <div>
+                    <span class="water-large-text" id="lblCurrentWater">0</span> / 3.5 Litres
+                    <div style="font-size: 0.75rem; color: var(--text-muted);" id="lblRemainingWater">Remaining: 3.5L</div>
+                </div>
+                <div style="text-align: right;">
+                    <div style="font-size: 1.2rem; font-weight: 700; color: #3498db;" id="lblWaterPercent">0%</div>
+                    <div style="font-size: 0.7rem; color: var(--text-muted);">Target Clear</div>
+                </div>
+            </div>
+
+            <div class="water-btn-group">
+                <button class="btn-water-action btn-add" onclick="changeWater(1)"><i class="fa-solid fa-plus"></i> Glass</button>
+                <button class="btn-water-action btn-sub" onclick="changeWater(-1)"><i class="fa-solid fa-minus"></i> Glass</button>
+            </div>
+
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="barWater" style="background:#3498db;"></div>
+            </div>
+
+            <div class="chart-mock">
+                <div class="chart-bar water-bar" style="height: 30%"></div>
+                <div class="chart-bar water-bar" style="height: 55%"></div>
+                <div class="chart-bar water-bar" style="height: 80%"></div>
+                <div class="chart-bar water-bar" id="liveWaterBar" style="height: 0%"></div>
+            </div>
+
+            <div class="schedule-list">
+                <div class="schedule-item"><div class="schedule-time">6 AM</div>2 G</div>
+                <div class="schedule-item"><div class="schedule-time">8 AM</div>1 G</div>
+                <div class="schedule-item"><div class="schedule-time">10 AM</div>1 G</div>
+                <div class="schedule-item"><div class="schedule-time">12 PM</div>1 G</div>
+                <div class="schedule-item"><div class="schedule-time">2 PM</div>1 G</div>
+                <div class="schedule-item"><div class="schedule-time">4 PM</div>1 G</div>
+                <div class="schedule-item"><div class="schedule-time">6 PM</div>1 G</div>
+                <div class="schedule-item"><div class="schedule-time">8 PM</div>1 G</div>
+            </div>
+        </div>
+
+        <div class="glass-card">
+            <div class="section-title"><i class="fa-solid fa-sun"></i> Morning Routine</div>
+            <div id="morningContainer"></div>
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="barMorning"></div>
+            </div>
+        </div>
+
+        <div class="glass-card">
+            <div class="section-title"><i class="fa-solid fa-moon"></i> Night Routine</div>
+            <div id="nightContainer"></div>
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="barNight" style="background: var(--accent-blue);"></div>
+            </div>
+        </div>
+
+        <div class="glass-card">
+            <div class="section-title"><i class="fa-solid fa-dumbbell"></i> Workout Tracker</div>
+            <div id="workoutContainer"></div>
+            
+            <div class="chart-mock" style="margin-top:20px;">
+                <div class="chart-bar" style="height: 40%; background: var(--emerald);"></div>
+                <div class="chart-bar" style="height: 70%; background: var(--emerald);"></div>
+                <div class="chart-bar" style="height: 90%; background: var(--emerald);"></div>
+                <div class="chart-bar" id="liveWorkoutBar" style="height: 0%; background: var(--emerald);"></div>
+            </div>
+            <div style="font-size:0.7rem; color: var(--text-muted); display:flex; justify-content:space-between; margin-top:4px;">
+                <span>Prev Weeks</span><span>Current Active Progress</span>
+            </div>
+        </div>
+
+        <div class="glass-card">
+            <div class="section-title"><i class="fa-solid fa-bed"></i> Sleep Tracker</div>
+            <div class="sleep-inputs">
+                <div class="input-group">
+                    <label>Sleep Time</label>
+                    <input type="time" id="inputSleepTime" value="22:00" onchange="calculateSleep()">
+                </div>
+                <div class="input-group">
+                    <label>Wake Time</label>
+                    <input type="time" id="inputWakeTime" value="06:00" onchange="calculateSleep()">
+                </div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.85rem; background:rgba(0,0,0,0.15); padding:8px 12px; border-radius:8px;">
+                <div>Duration: <strong id="lblSleepDuration" style="color:var(--gold);">8 Hrs</strong></div>
+                <div>Sleep Score: <strong id="lblSleepScore" style="color:var(--emerald);">100%</strong></div>
+            </div>
+        </div>
+
+        <div class="glass-card">
+            <div class="section-title"><i class="fa-solid fa-apple-whole"></i> Premium Diet Planner</div>
+            <div class="diet-flex">
+                <div class="diet-box">
+                    <h4 style="color: var(--emerald);"><i class="fa-solid fa-circle-check"></i> Eat More</h4>
+                    <ul class="diet-item-list">
+                        <li>🥚 Eggs</li><li>🍎 Apple</li><li>🍌 Banana</li><li>🥛 Milk</li><li>🥜 Almonds</li><li>🥗 Veggies</li><li>🍚 Dal / Rice</li><li>🥒 Cucumber</li>
+                    </ul>
+                </div>
+                <div class="diet-box">
+                    <h4 style="color: #E74C3C;"><i class="fa-solid fa-circle-xmark"></i> Avoid strictly</h4>
+                    <ul class="diet-item-list" style="opacity:0.8;">
+                        <li>❌ Junk Food</li><li>❌ Oily Chips</li><li>❌ Cold Drinks</li><li>❌ Sugar Excess</li><li>❌ Late Night Oil</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card">
+            <div class="section-title"><i class="fa-solid fa-mortar-pestle"></i> Home Remedy (Weekly)</div>
+            <div id="remedyContainer"></div>
+        </div>
+
+        <div class="glass-card">
+            <div class="section-title"><i class="fa-solid fa-camera-retro"></i> Progress Timeline Gallery</div>
+            <div class="photo-grid" id="galleryGrid"></div>
+        </div>
+
+        <div class="glass-card">
+            <div class="section-title"><i class="fa-solid fa-sparkles"></i> Dermatologist Product Library</div>
+            <div class="product-scroller" id="productLibraryContainer"></div>
+        </div>
+
+        <div class="glass-card notes-area">
+            <div class="section-title"><i class="fa-solid fa-pen-to-square"></i> Daily Diary Notes</div>
+            <textarea id="txtDailyNotes" placeholder="Aaj ka skin condition, workout feedback aur mood kaisa hai? Write here..." oninput="autoSaveNotes()"></textarea>
+            <div style="font-size:0.65rem; text-align:right; color: var(--emerald); margin-top:2px;"><i class="fa-solid fa-cloud-arrow-up"></i> Auto-saved</div>
+        </div>
+
+        <div class="glass-card">
+            <div class="section-title"><i class="fa-solid fa-trophy"></i> Elite Achievements</div>
+            <div class="badge-flex" id="badgeContainer"></div>
+        </div>
+
+        <div class="glass-card">
+            <div class="section-title"><i class="fa-solid fa-sliders"></i> System Settings</div>
+            <div class="settings-grid">
+                <button class="btn-setting" onclick="resetAllData()" style="color:#E74C3C;"><i class="fa-solid fa-trash-can"></i> Reset</button>
+                <button class="btn-setting" onclick="backupData()"><i class="fa-solid fa-download"></i> Backup</button>
+                <button class="btn-setting" onclick="restoreData()"><i class="fa-solid fa-upload"></i> Restore</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let appData = {
+            waterCount: 0,
+            morningRoutine: [
+                { id: 'm1', name: 'Face Wash', checked: false },
+                { id: 'm2', name: 'Niacinamide Serum', checked: false },
+                { id: 'm3', name: 'Aloe Vera Gel', checked: false },
+                { id: 'm4', name: 'Sunscreen', checked: false },
+                { id: 'm5', name: 'Lip Balm', checked: false }
+            ],
+            nightRoutine: [
+                { id: 'n1', name: 'Face Wash', checked: false },
+                { id: 'n2', name: 'Niacinamide Serum', checked: false },
+                { id: 'n3', name: 'Persol AC Gel', checked: false },
+                { id: 'n4', name: 'Aloe Vera Gel', checked: false },
+                { id: 'n5', name: 'Vaseline Application', checked: false }
+            ],
+            workoutRoutine: [
+                { id: 'w1', name: 'Walking / Running', status: 'none' },
+                { id: 'w2', name: 'Skipping Ropes', status: 'none' },
+                { id: 'w3', name: 'Plank Core Hold', status: 'none' },
+                { id: 'w4', name: 'Stretching Routine', status: 'none' },
+                { id: 'w5', name: 'Yoga Session', status: 'none' }
+            ],
+            remedies: [
+                { id: 'r1', name: 'Pure Aloe Vera Pack', done: false },
+                { id: 'r2', name: 'Haldi + Dahi Glow Mask', done: false },
+                { id: 'r3', name: 'Coffee + Dahi Tan Cleanser', done: false }
+            ],
+            sleep: { timeIn: '22:00', timeOut: '06:00' },
+            notes: "",
+            streakDays: 1,
+            gallery: {
+                'Day 1': '', 'Day 15': '', 'Day 30': '', 'Day 60': '', 'Day 90': '', 'Day 180': ''
+            },
+            customProduct: {
+                name: "Your Custom Secret Product",
+                benefit: "Custom Benefits Settings",
+                link: "#"
+            }
+        };
+
+        // यहाँ सभी 8 प्रोडक्ट्स की इमेजेस का नाम jpg पाथ में असाइन कर दिया गया है
+        const productsStatic = [
+            { id: 1, name: "The Derma Co 1% Salicylic Acid Face Wash", benefit: "Acne & Oil Control, Deep Pore Cleanse", link: "https://dl.flipkart.com/dl/re-equil-sunscreen-spf-50-pa-ultra-matte-dry-touch-gel/p/itm3866c1bb2cf6c", img: "product1.png" },
+            { id: 2, name: "Re'equil Ultra Matte SPF 50 PA++++ Sunscreen", benefit: "Sun Protection, Prevent Tanning & Dark Spots", link: "https://dl.flipkart.com/dl/re-equil-sunscreen-spf-50-pa-ultra-matte-dry-touch-gel/p/itm3866c1bb2cf6c", img: "product2.png" },
+            { id: 3, name: "Lotus Botanicals Aloe Vera Gel", benefit: "Intense Cooling, Deep Hydration & Repair", link: "https://dl.flipkart.com/dl/lotus-botanicals-100-pure-aloe-vera-gel-vitamin-e-soothing-skin-hair/p/itm2f3b816930813", img: "product3.png" },
+            { id: 4, name: "Minimalist 5% Niacinamide Serum", benefit: "Fades Acne Marks, Clear Skin Brightening", link: "https://dl.flipkart.com/dl/minimalist-5-niacinamide-serum-glowing-clear-skin-hyaluronic-acid-hydrating-repairing-men-women/p/itm9753918ff777d", img: "product4.png" },
+            { id: 5, name: "Deconstruct Brightening Lip Balm SPF 50", benefit: "Lip Protection & Ultimate Brightening Juice", link: "https://dl.flipkart.com/dl/deconstruct-brightening-lip-balm-spf-50-brightens-dark-lips-moisturizes-non-tinted/p/itm4a968efaac4ec", img: "product5.png" },
+            { id: 6, name: "Vaseline Original Pure Skin Jelly", benefit: "Night Lip Repair Barrier & Heavy Moisture", link: "https://dl.flipkart.com/dl/vaseline-original-pure-skin-jelly/p/itmfc59haycqedum", img: "product6.png" },
+            { id: 7, name: "Persol AC 2.5% Gel", benefit: "Active Pimples Erase & Advanced Acne Reduction", link: "#", localOnly: true, img: "product7.jpg" },
+            { id: 8, name: "Limcee Vitamin C 500mg Tablets", benefit: "Internal Vitamin C Immunity & Pure Glow Support", link: "#", localOnly: true, img: "product8.jpg" }
+        ];
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadSavedDatabase();
+            initSlider();
+            renderAllInterfaceElements();
+        });
+
+        function loadSavedDatabase() {
+            const localData = localStorage.getItem('ANJALI_GLOWUP_DB');
+            if(localData) {
+                try {
+                    appData = JSON.parse(localData);
+                } catch(e) { console.error("Database structural error. Initializing default layout."); }
+            }
+            if(localStorage.getItem('THEME_MODE') === 'light') {
+                document.body.classList.add('light-mode');
+                document.getElementById('theme-icon').className = "fa-solid fa-sun";
+            }
+        }
+
+        function saveToLocalStorage() {
+            localStorage.setItem('ANJALI_GLOWUP_DB', JSON.stringify(appData));
+            calculateGlobalScores();
+        }
+
+        function initSlider() {
+            const wrapper = document.getElementById('sliderWrapper');
+            let slideIndex = 0;
+            setInterval(() => {
+                slideIndex = (slideIndex === 0) ? 1 : 0;
+                wrapper.style.transform = `translateX(-${slideIndex * 50}%)`;
+            }, 3000);
+        }
+
+        function renderAllInterfaceElements() {
+            renderRoutine('morningContainer', appData.morningRoutine, 'morning');
+            renderRoutine('nightContainer', appData.nightRoutine, 'night');
+            renderWorkouts();
+            renderRemedies();
+            renderGallery();
+            renderProducts();
+            renderBadges();
+            
+            document.getElementById('txtDailyNotes').value = appData.notes || "";
+            document.getElementById('inputSleepTime').value = appData.sleep.timeIn;
+            document.getElementById('inputWakeTime').value = appData.sleep.timeOut;
+            
+            updateWaterUI();
+            calculateSleep();
+            calculateGlobalScores();
+        }
+
+        function renderRoutine(containerId, listData, type) {
+            const target = document.getElementById(containerId);
+            let html = "";
+            listData.forEach((item, index) => {
+                html += `
+                    <div class="routine-item ${type === 'night' ? 'night-item' : ''}">
+                        <div class="routine-left">
+                            <div class="custom-checkbox ${item.checked ? 'checked-box' : ''}" onclick="toggleCheck('${type}', ${index})">
+                                ${item.checked ? '<i class="fa-solid fa-check"></i>' : ''}
+                            </div>
+                            <span class="routine-label">${item.name}</span>
+                        </div>
+                    </div>
+                `;
+            });
+            target.innerHTML = html;
+            updateProgressBar(type);
+        }
+
+        function toggleCheck(type, index) {
+            if(type === 'morning') {
+                appData.morningRoutine[index].checked = !appData.morningRoutine[index].checked;
+            } else {
+                appData.nightRoutine[index].checked = !appData.nightRoutine[index].checked;
+            }
+            saveToLocalStorage();
+            renderRoutine(type === 'morning' ? 'morningContainer' : 'nightContainer', type === 'morning' ? appData.morningRoutine : appData.nightRoutine, type);
+        }
+
+        function updateProgressBar(type) {
+            const list = type === 'morning' ? appData.morningRoutine : appData.nightRoutine;
+            const completed = list.filter(i => i.checked).length;
+            const percentage = Math.round((completed / list.length) * 100) || 0;
+            document.getElementById(type === 'morning' ? 'barMorning' : 'barNight').style.width = percentage + "%";
+        }
+
+        function renderWorkouts() {
+            const target = document.getElementById('workoutContainer');
+            let html = "";
+            appData.workoutRoutine.forEach((work, index) => {
+                html += `
+                    <div class="workout-row">
+                        <span class="workout-name">${work.name}</span>
+                        <div class="workout-actions">
+                            <button class="btn-work-status btn-done-status ${work.status === 'done' ? 'active' : ''}" onclick="setWorkoutStatus(${index}, 'done')"><i class="fa-solid fa-check"></i></button>
+                            <button class="btn-work-status btn-skip-status ${work.status === 'skip' ? 'active' : ''}" onclick="setWorkoutStatus(${index}, 'skip')"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                    </div>
+                `;
+            });
+            target.innerHTML = html;
+            
+            const doneCount = appData.workoutRoutine.filter(w => w.status === 'done').length;
+            const pct = Math.round((doneCount / appData.workoutRoutine.length) * 100);
+            document.getElementById('liveWorkoutBar').style.height = pct + "%";
+        }
+
+        function setWorkoutStatus(index, status) {
+            appData.workoutRoutine[index].status = (appData.workoutRoutine[index].status === status) ? 'none' : status;
+            saveToLocalStorage();
+            renderWorkouts();
+        }
+
+        function changeWater(value) {
+            appData.waterCount += value;
+            if(appData.waterCount < 0) appData.waterCount = 0;
+            saveToLocalStorage();
+            updateWaterUI();
+        }
+
+        function updateWaterUI() {
+            const currentLitres = (appData.waterCount * 0.25).toFixed(2);
+            let remaining = (3.5 - currentLitres).toFixed(2);
+            if(remaining < 0) remaining = 0;
+            
+            document.getElementById('lblCurrentWater').innerText = currentLitres + " L";
+            document.getElementById('lblRemainingWater').innerText = `Remaining: ${remaining}L`;
+            
+            let pct = Math.round((currentLitres / 3.5) * 100);
+            if(pct > 100) pct = 100;
+            
+            document.getElementById('lblWaterPercent').innerText = pct + "%";
+            document.getElementById('barWater').style.width = pct + "%";
+            document.getElementById('liveWaterBar').style.height = pct + "%";
+        }
+
+        function calculateSleep() {
+            const timeIn = document.getElementById('inputSleepTime').value;
+            const timeOut = document.getElementById('inputWakeTime').value;
+            
+            appData.sleep.timeIn = timeIn;
+            appData.sleep.timeOut = timeOut;
+            
+            if(!timeIn || !timeOut) return;
+            
+            const start = timeIn.split(':');
+            const end = timeOut.split(':');
+            
+            let startDate = new Date(2020, 0, 1, start[0], start[1], 0);
+            let endDate = new Date(2020, 0, 1, end[0], end[1], 0);
+            
+            if(endDate < startDate) endDate.setDate(endDate.getDate() + 1);
+            
+            let msec = endDate - startDate;
+            let hh = Math.floor(msec / 1000 / 60 / 60);
+            msec -= hh * 1000 * 60 * 60;
+            let mm = Math.floor(msec / 1000 / 60);
+            
+            document.getElementById('lblSleepDuration').innerText = `${hh} Hr ${mm} Min`;
+            
+            let score = Math.round((hh / 8) * 100);
+            if(score > 100) score = 100;
+            document.getElementById('lblSleepScore').innerText = score + "%";
+            
+            saveToLocalStorage();
+        }
+
+        function renderRemedies() {
+            const target = document.getElementById('remedyContainer');
+            let html = "";
+            appData.remedies.forEach((rem, idx) => {
+                html += `
+                    <div class="workout-row">
+                        <span class="workout-name">${rem.name}</span>
+                        <button class="btn-gold" style="width:auto; padding:6px 14px; font-size:0.75rem; background:${rem.done ? 'var(--emerald)' : ''}; color:${rem.done ? '#FFF':''}" onclick="toggleRemedy(${idx})">
+                            ${rem.done ? '<i class="fa-solid fa-circle-check"></i> Done' : 'Mark Done'}
+                        </button>
+                    </div>
+                `;
+            });
+            target.innerHTML = html;
+        }
+
+        function toggleRemedy(idx) {
+            appData.remedies[idx].done = !appData.remedies[idx].done;
+            saveToLocalStorage();
+            renderRemedies();
+        }
+
+        function renderGallery() {
+            const target = document.getElementById('galleryGrid');
+            let html = "";
+            Object.keys(appData.gallery).forEach(day => {
+                const imgData = appData.gallery[day];
+                if(imgData) {
+                    html += `
+                        <div class="photo-box">
+                            <img src="${imgData}">
+                            <div class="photo-label">${day}</div>
+                        </div>
+                    `;
+                } else {
+                    html += `
+                        <div class="photo-box">
+                            <label class="upload-trigger">
+                                <i class="fa-solid fa-camera" style="font-size:1.2rem;"></i>
+                                <span>Add ${day}</span>
+                                <input type="file" accept="image/*" style="display:none;" onchange="handlePhotoUpload(event, '${day}')">
+                            </label>
+                        </div>
+                    `;
+                }
+            });
+            target.innerHTML = html;
+        }
+
+        function handlePhotoUpload(event, day) {
+            const file = event.target.files[0];
+            if(file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    appData.gallery[day] = e.target.result;
+                    saveToLocalStorage();
+                    renderGallery();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function renderProducts() {
+            const target = document.getElementById('productLibraryContainer');
+            let html = "";
+            
+            productsStatic.forEach(p => {
+                const buyBtn = p.localOnly ? 
+                    `<span class="btn-buy" style="background:rgba(255,255,255,0.1); color:var(--text-main);"><i class="fa-solid fa-store"></i> Medical Store</span>` : 
+                    `<a href="${p.link}" target="_blank" class="btn-buy"><i class="fa-solid fa-bag-shopping"></i> Buy Now</a>`;
+                
+                html += `
+                    <div class="product-card">
+                        <img src="${p.img}" class="product-img" alt="${p.name}" onerror="this.src='https://images.unsplash.com/photo-1608248597481-496100c8c836?q=80&w=240&auto=format&fit=crop'">
+                        <div class="p-title">${p.name}</div>
+                        <div class="p-benefit">${p.benefit}</div>
+                        ${buyBtn}
+                    </div>
+                `;
+            });
+
+            html += `
+                <div class="product-card" style="border:1px dashed var(--gold);">
+                    <div style="font-size:0.75rem; color:var(--gold); font-weight:700; margin-bottom:4px;">PRODUCT 9 (CUSTOMIZED)</div>
+                    <input type="text" id="custProdName" value="${appData.customProduct.name}" style="width:100%; font-size:0.75rem; background:rgba(0,0,0,0.3); border:1px solid var(--glass-border); color:#FFF; text-align:center; padding:4px; margin-bottom:4px; border-radius:4px;" onchange="saveCustomProduct()">
+                    <input type="text" id="custProdBenefit" value="${appData.customProduct.benefit}" style="width:100%; font-size:0.75rem; background:rgba(0,0,0,0.3); border:1px solid var(--glass-border); color:var(--emerald); text-align:center; padding:4px; margin-bottom:8px; border-radius:4px;" onchange="saveCustomProduct()">
+                    <span class="btn-buy" style="background:var(--gold-gradient);"><i class="fa-solid fa-heart"></i> Personal Choice</span>
+                </div>
+            `;
+            target.innerHTML = html;
+        }
+
+        function saveCustomProduct() {
+            appData.customProduct.name = document.getElementById('custProdName').value;
+            appData.customProduct.benefit = document.getElementById('custProdBenefit').value;
+            saveToLocalStorage();
+        }
+
+        function autoSaveNotes() {
+            appData.notes = document.getElementById('txtDailyNotes').value;
+            localStorage.setItem('ANJALI_GLOWUP_DB', JSON.stringify(appData));
+        }
+
+        function calculateGlobalScores() {
+            const mornDone = appData.morningRoutine.filter(i => i.checked).length;
+            const nightDone = appData.nightRoutine.filter(i => i.checked).length;
+            const totalRoutinePossible = appData.morningRoutine.length + appData.nightRoutine.length;
+            const routinesFinishedPct = Math.round(((mornDone + nightDone) / totalRoutinePossible) * 100) || 0;
+            
+            const workDone = appData.workoutRoutine.filter(w => w.status === 'done').length;
+            const workPct = Math.round((workDone / appData.workoutRoutine.length) * 100) || 0;
+            
+            const calculatedSkinScore = Math.round((routinesFinishedPct * 0.6) + (workPct * 0.4)) || 0;
+            
+            let waterPct = Math.round(((appData.waterCount * 0.25) / 3.5) * 100);
+            if(waterPct > 100) waterPct = 100;
+            const calculatedGlowScore = Math.round((calculatedSkinScore * 0.5) + (waterPct * 0.5)) || 0;
+
+            setCircleDash('ringGlow', calculatedGlowScore);
+            setCircleDash('ringSkin', calculatedSkinScore);
+            setCircleDash('ringConfidence', 95);
+            
+            document.getElementById('txtGlow').innerText = calculatedGlowScore + "%";
+            document.getElementById('txtSkin').innerText = calculatedSkinScore + "%";
+            
+            if(calculatedGlowScore > 75) {
+                document.getElementById('lblCurrentDay').innerText = "Day " + appData.streakDays;
+                document.getElementById('lblStreak').innerText = appData.streakDays + " Days 🔥";
+            }
+        }
+
+        function setCircleDash(elementId, scorePercentage) {
+            const circle = document.getElementById(elementId);
+            const circumference = 2 * Math.PI * 28;
+            const offset = circumference - (scorePercentage / 100) * circumference;
+            circle.style.strokeDashoffset = offset;
+        }
+
+        const badgeMilestones = [7, 15, 30, 60, 90, 180];
+        function renderBadges() {
+            const target = document.getElementById('badgeContainer');
+            let html = "";
+            badgeMilestones.forEach(days => {
+                const isUnlocked = appData.streakDays >= days;
+                html += `
+                    <div class="badge-item ${isUnlocked ? 'unlocked' : ''}">
+                        <div class="badge-icon"><i class="fa-solid fa-award"></i></div>
+                        <div class="badge-title">${days} Days Streak</div>
+                    </div>
+                `;
+            });
+            target.innerHTML = html;
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            body.classList.toggle('light-mode');
+            const icon = document.getElementById('theme-icon');
+            if(body.classList.contains('light-mode')) {
+                icon.className = "fa-solid fa-sun";
+                localStorage.setItem('THEME_MODE', 'light');
+            } else {
+                icon.className = "fa-solid fa-moon";
+                localStorage.setItem('THEME_MODE', 'dark');
+            }
+            calculateGlobalScores();
+        }
+
+        function resetAllData() {
+            if(confirm("Kya aap sach me saara data reset karna chahte hain? Sabhi progress shuru se start hogi.")) {
+                localStorage.removeItem('ANJALI_GLOWUP_DB');
+                location.reload();
+            }
+        }
+
+        function backupData() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appData));
+            const downloadAnchor = document.createElement('a');
+            downloadAnchor.setAttribute("href", dataStr);
+            downloadAnchor.setAttribute("download", "Anjali_GlowUp_Backup.json");
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+        }
+
+        function restoreData() {
+            const fileInput = document.createElement('input');
+            fileInput.type = 'file';
+            fileInput.accept = '.json';
+            fileInput.onchange = e => {
+                const file = e.target.files[0];
+                const reader = new FileReader();
+                reader.onload = readerEvent => {
+                    try {
+                        const parsed = JSON.parse(readerEvent.target.result);
+                        if(parsed.morningRoutine) {
+                            appData = parsed;
+                            saveToLocalStorage();
+                            renderAllInterfaceElements();
+                            alert("Data successfully restored! 👑");
+                        }
+                    } catch(err) { alert("Invalid Backup File Document Format."); }
+                }
+                reader.readAsText(file);
+            }
+            fileInput.click();
+        }
+    </script>
+</body>
+</html>
